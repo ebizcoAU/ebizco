@@ -31,7 +31,7 @@ const visible = (line) =>
 let failed = 0;
 for (const app of Object.keys(NOTICES)) {
   const n = loadNotice(app);
-  const raw = readFileSync(join(process.cwd(), "content", "privacy", `${n.version}.md`), "utf8");
+  const raw = readFileSync(join(process.cwd(), "content", "privacy", `${n.file}.md`), "utf8");
   const page = squash(decode(bareNoticeHtml(app).replace(/<[^>]+>/g, "")));
   const shown = new Set(n.md.split("\n"));
   const lines = raw.split("\n").filter((l) => l.trim() && !/^\|[-| ]+\|$/.test(l.trim()));

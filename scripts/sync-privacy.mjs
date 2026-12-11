@@ -77,7 +77,11 @@ if (leaks.length) {
   process.exit(1);
 }
 
-const out = `content/privacy/${version}.md`;
+// --lang=vi (PP-1.3 vi, 12-11): the same version in another language goes to <version>.<lang>.md / .meta.json;
+// meta.version stays the plain version (loadNotice checks it against the notice's version).
+const lang = (process.argv.find((a) => a.startsWith("--lang=")) ?? "").slice(7);
+const file = lang ? `${version}.${lang}` : version;
+const out = `content/privacy/${file}.md`;
 writeFileSync(out, body.join("\n") + "\n");
 
 let commit = "uncommitted";
@@ -89,7 +93,7 @@ try {
 // brackets) = not set yet. It goes into a sidecar so the page never carries a date of its own (PM 2026-10-17).
 const last = heading.split("·").pop().trim();
 const effective = /^\[.*\]$/.test(last) || !last ? null : last;
-const meta = `content/privacy/${version}.meta.json`;
+const meta = `content/privacy/${file}.meta.json`;
 writeFileSync(meta, JSON.stringify({ version, effective, source: `nexus documents/tax_finance/${basename(src)} ${prefix} @ ${commit}` }, null, 2) + "\n");
 console.log(`${out}: ${body.length} lines from ${basename(src)} ${prefix} @ ${commit}`);
 console.log(`heading: ${heading}`);
