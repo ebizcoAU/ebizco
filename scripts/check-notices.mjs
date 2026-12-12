@@ -26,7 +26,7 @@ const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&qu
 const squash = (s) => s.replace(/\s+/g, "");
 // Visible text of one Markdown line: drop quote/list/table markers and bold/italic asterisks.
 const visible = (line) =>
-  line.replace(/^> ?/, "").replace(/^- /, "").replace(/\|/g, "").replace(/\*\*/g, "").replace(/(^|[^\w*])\*([^*\s][^*]*)\*/g, "$1$2");
+  line.replace(/^> ?/, "").replace(/^#{2,3} /, "").replace(/^- /, "").replace(/\|/g, "").replace(/\*\*/g, "").replace(/(^|[^\w*])\*([^*\s][^*]*)\*/g, "$1$2");
 
 let failed = 0;
 for (const app of Object.keys(NOTICES)) {

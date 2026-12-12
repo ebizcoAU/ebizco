@@ -44,6 +44,14 @@ for (let i = start + 1; i < lines.length && !whole; i++) {
 
 let body = lines.slice(start + 1, end);
 while (body.length && !body[0].trim()) body.shift();
+// --whole-file: Finance's PUBLISH files open with their own "# <title>" and "Version AU-PT-PP-x · Effective: <date>"
+// lines. The page chrome (bareNotice.js) already renders the title and the version/date line (date from
+// lib/privacyNotices.js), so those two lines are dropped here; everything below them is verbatim.
+if (whole && /^# /.test(body[0] || "")) {
+  body.shift();
+  if (/^(Version|Phiên bản) AU-PT-/.test((body[0] || "").trim())) body.shift();
+  while (body.length && !body[0].trim()) body.shift();
+}
 // Editor note: among the leading italic lines (Finance may put a "What changed" line above it).
 for (let i = 0; i < body.length && /^\*.*\*$/.test(body[i].trim()); i++) {
   if (/^\*\(.*\)\*$/.test(body[i].trim())) { body.splice(i, 1); break; }
